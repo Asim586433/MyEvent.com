@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyEvent.com - Class of 2000 Reunion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --success: #27ae60;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        nav ul li a.active {
+            color: var(--secondary);
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        /* Latest Section */
+        .latest-section {
+            margin-bottom: 3rem;
+        }
+        
+        .latest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .latest-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .latest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .latest-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .latest-card-content {
+            padding: 1.5rem;
+        }
+        
+        .latest-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+        
+        .latest-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .latest-card .date {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-box {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-box i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0;
+                margin-bottom: 0.8rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .latest-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-users"></i>
+                <span>MyEvent.com</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#latest">Latest</a></li>
+                    <li><a href="#information">Information</a></li>
+                    <li><a href="#dates">Dates</a></li>
+                    <li><a href="#registration">Registration</a></li>
+                    <li><a href="#attendees">Attendees</a></li>
+                    <li><a href="#memorial">Memorial</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Class of 2000 Reunion</h1>
+            <p>Join us for an unforgettable weekend of reconnecting, reminiscing, and creating new memories with your high school classmates.</p>
+            <a href="#registration" class="cta-button">Register Now</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Latest Section -->
+        <section class="latest-section" id="latest">
+            <h2 class="section-title">Latest News & Updates</h2>
+            <div class="latest-grid">
+                <article class="latest-card">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Reunion planning meeting">
+                    <div class="latest-card-content">
+                        <h3>Final Planning Meeting Scheduled</h3>
+                        <p>The reunion committee will hold its final planning meeting on October 15th. All interested classmates are welcome to join and contribute ideas.</p>
+                        <div class="date"><i class="far fa-calendar-alt"></i> October 15, 2023</div>
+                    </div>
+                </article>
+                
+                <article class="latest-card">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hotel accommodation">
+                    <div class="latest-card-content">
+                        <h3>Hotel Accommodation Details</h3>
+                        <p>We've secured a group discount at the Grand Hotel. Rooms are limited, so make your reservations by November 1st to take advantage of the special rate.</p>
+                        <div class="date"><i class="far fa-calendar-alt"></i> September 28, 2023</div>
+                    </div>
+                </article>
+                
+                <article class="latest-card">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Event venue">
+                    <div class="latest-card-content">
+                        <h3>Main Event Venue Confirmed</h3>
+                        <p>We're excited to announce that the main reunion event will be held at the Riverside Convention Center. The venue offers beautiful views and ample space.</p>
+                        <div class="date"><i class="far fa-calendar-alt"></i> September 15, 2023</div>
+                    </div>
+                </article>
+                
+                <article class="latest-card">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Memorial gathering">
+                    <div class="latest-card-content">
+                        <h3>Memorial Gathering Planned</h3>
+                        <p>A special memorial gathering will be held to honor classmates who are no longer with us. Families are invited to attend this meaningful ceremony.</p>
+                        <div class="date"><i class="far fa-calendar-alt"></i> August 30, 2023</div>
+                    </div>
+                </article>
+                
+                <article class="latest-card">
+                    <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Entertainment announcement">
+                    <div class="latest-card-content">
+                        <h3>Entertainment Lineup Announced</h3>
+                        <p>Live music will be provided by our very own classmate, Sarah Johnson, and her band "The Flashbacks". Get ready to dance to 90s hits!</p>
+                        <div class="date"><i class="far fa-calendar-alt"></i> August 20, 2023</div>
+                    </div>
+                </article>
+                
+                <article class="latest-card">
+                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Registration open">
+                    <div class="latest-card-content">
+                        <h3>Early Bird Registration Extended</h3>
+                        <p>Due to popular demand, we've extended the early bird registration deadline to October 31st. Register now to save $25 on your ticket!</p>
+                        <div class="date"><i class="far fa-calendar-alt"></i> August 10, 2023</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="information">
+            <div class="feature-card">
+                <i class="fas fa-info-circle"></i>
+                <h3>Event Information</h3>
+                <p>Everything you need to know about the reunion weekend, including schedule, venues, and activities.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>Important Dates</h3>
+                <p>Key dates for registration, early bird discounts, hotel booking deadlines, and event timeline.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-user-check"></i>
+                <h3>Registration</h3>
+                <p>Secure your spot at the reunion. Multiple ticket options available for different events.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-users"></i>
+                <h3>Paid Attendees</h3>
+                <p>See who's already registered and committed to attending the reunion weekend.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-memory"></i>
+                <h3>Memorial Page</h3>
+                <p>A dedicated space to honor and remember classmates who are no longer with us.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-images"></i>
+                <h3>Photo Gallery</h3>
+                <p>Browse through photos from our high school years and submit your own memories.</p>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stat-box">
+                <i class="fas fa-user-friends"></i>
+                <div class="stat-number">148</div>
+                <p>Registered Attendees</p>
+            </div>
+            
+            <div class="stat-box">
+                <i class="fas fa-calendar-day"></i>
+                <div class="stat-number">45</div>
+                <p>Days Until Event</p>
+            </div>
+            
+            <div class="stat-box">
+                <i class="fas fa-hotel"></i>
+                <div class="stat-number">67</div>
+                <p>Hotel Rooms Booked</p>
+            </div>
+            
+            <div class="stat-box">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="stat-number">312</div>
+                <p>Class of 2000 Graduates</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MyEvent.com</h3>
+                    <p>Creating unforgettable reunion experiences since 2005. We specialize in bringing classmates together for meaningful connections and lasting memories.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#latest">Latest Updates</a></li>
+                        <li><a href="#information">Event Information</a></li>
+                        <li><a href="#registration">Register Now</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> reunion@myevent.com</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Reunion Ave, Event City, EC 12345</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 MyEvent.com - Class of 2000 Reunion. All rights reserved.</p>
+                <p>This website uses dummy data for demonstration purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            
+            // Change icon based on menu state
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Update days until event
+        function updateDaysUntilEvent() {
+            const eventDate = new Date('December 15, 2023').getTime();
+            const now = new Date().getTime();
+            const timeDiff = eventDate - now;
+            const daysUntil = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            
+            const daysElement = document.querySelector('.stat-number:nth-of-type(2)');
+            if (daysElement && daysUntil > 0) {
+                daysElement.textContent = daysUntil;
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDaysUntilEvent();
+        });
+    </script>
+</body>
+</html>
