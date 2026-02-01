@@ -20,12 +20,16 @@
             --light: #ecf0f1;
             --dark: #1a252f;
             --success: #27ae60;
+            --warning: #f39c12;
         }
         
         body {
             color: #333;
             line-height: 1.6;
             background-color: #f9f9f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
         
         .container {
@@ -154,6 +158,7 @@
         /* Main Content */
         main {
             padding: 2rem 0;
+            flex: 1;
         }
         
         .section-title {
@@ -173,6 +178,21 @@
             width: 100px;
             height: 3px;
             background-color: var(--secondary);
+        }
+        
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
         
         /* Latest Section */
@@ -226,6 +246,301 @@
             color: var(--secondary);
             font-size: 0.85rem;
             font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Dates Page */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            border: 4px solid var(--secondary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        /* Registration Page */
+        .registration-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .registration-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .ticket-options {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .ticket-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .ticket-card:hover, .ticket-card.selected {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .ticket-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+        }
+        
+        /* Attendees Page */
+        .attendees-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .attendees-list {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .attendees-stats {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .attendee-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .attendee-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .attendee-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .attendee-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .payment-status {
+            margin-left: auto;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .paid {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+        
+        .pending {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+        
+        .stats-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .stats-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        /* Memorial Page */
+        .memorial-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .memorial-intro {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .memorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .memorial-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .memorial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .memorial-photo {
+            height: 180px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 3rem;
+        }
+        
+        .memorial-content {
+            padding: 1.5rem;
+        }
+        
+        .memorial-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .memorial-years {
+            color: var(--accent);
+            font-style: italic;
+            margin-bottom: 0.8rem;
         }
         
         /* Features Section */
@@ -330,6 +645,50 @@
             font-size: 0.9rem;
         }
         
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
         /* Responsive Design */
         @media (max-width: 768px) {
             .header-content {
@@ -374,6 +733,24 @@
             .latest-grid {
                 grid-template-columns: 1fr;
             }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
         }
     </style>
 </head>
@@ -392,155 +769,471 @@
             
             <nav id="mainNav">
                 <ul>
-                    <li><a href="#home" class="active">Home</a></li>
-                    <li><a href="#latest">Latest</a></li>
-                    <li><a href="#information">Information</a></li>
-                    <li><a href="#dates">Dates</a></li>
-                    <li><a href="#registration">Registration</a></li>
-                    <li><a href="#attendees">Attendees</a></li>
-                    <li><a href="#memorial">Memorial</a></li>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="dates">Dates</a></li>
+                    <li><a href="#" class="nav-link" data-page="registration">Registration</a></li>
+                    <li><a href="#" class="nav-link" data-page="attendees">Attendees</a></li>
+                    <li><a href="#" class="nav-link" data-page="memorial">Memorial</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="hero" id="home">
+    <section class="hero" id="home-hero">
         <div class="container">
             <h1>Class of 2000 Reunion</h1>
             <p>Join us for an unforgettable weekend of reconnecting, reminiscing, and creating new memories with your high school classmates.</p>
-            <a href="#registration" class="cta-button">Register Now</a>
+            <a href="#" class="cta-button nav-link" data-page="registration">Register Now</a>
         </div>
     </section>
 
     <!-- Main Content -->
     <main class="container">
-        <!-- Latest Section -->
-        <section class="latest-section" id="latest">
-            <h2 class="section-title">Latest News & Updates</h2>
-            <div class="latest-grid">
-                <article class="latest-card">
-                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Reunion planning meeting">
-                    <div class="latest-card-content">
-                        <h3>Final Planning Meeting Scheduled</h3>
-                        <p>The reunion committee will hold its final planning meeting on October 15th. All interested classmates are welcome to join and contribute ideas.</p>
-                        <div class="date"><i class="far fa-calendar-alt"></i> October 15, 2023</div>
-                    </div>
-                </article>
-                
-                <article class="latest-card">
-                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hotel accommodation">
-                    <div class="latest-card-content">
-                        <h3>Hotel Accommodation Details</h3>
-                        <p>We've secured a group discount at the Grand Hotel. Rooms are limited, so make your reservations by November 1st to take advantage of the special rate.</p>
-                        <div class="date"><i class="far fa-calendar-alt"></i> September 28, 2023</div>
-                    </div>
-                </article>
-                
-                <article class="latest-card">
-                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Event venue">
-                    <div class="latest-card-content">
-                        <h3>Main Event Venue Confirmed</h3>
-                        <p>We're excited to announce that the main reunion event will be held at the Riverside Convention Center. The venue offers beautiful views and ample space.</p>
-                        <div class="date"><i class="far fa-calendar-alt"></i> September 15, 2023</div>
-                    </div>
-                </article>
-                
-                <article class="latest-card">
-                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Memorial gathering">
-                    <div class="latest-card-content">
-                        <h3>Memorial Gathering Planned</h3>
-                        <p>A special memorial gathering will be held to honor classmates who are no longer with us. Families are invited to attend this meaningful ceremony.</p>
-                        <div class="date"><i class="far fa-calendar-alt"></i> August 30, 2023</div>
-                    </div>
-                </article>
-                
-                <article class="latest-card">
-                    <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Entertainment announcement">
-                    <div class="latest-card-content">
-                        <h3>Entertainment Lineup Announced</h3>
-                        <p>Live music will be provided by our very own classmate, Sarah Johnson, and her band "The Flashbacks". Get ready to dance to 90s hits!</p>
-                        <div class="date"><i class="far fa-calendar-alt"></i> August 20, 2023</div>
-                    </div>
-                </article>
-                
-                <article class="latest-card">
-                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Registration open">
-                    <div class="latest-card-content">
-                        <h3>Early Bird Registration Extended</h3>
-                        <p>Due to popular demand, we've extended the early bird registration deadline to October 31st. Register now to save $25 on your ticket!</p>
-                        <div class="date"><i class="far fa-calendar-alt"></i> August 10, 2023</div>
-                    </div>
-                </article>
-            </div>
-        </section>
+        <!-- Home Page -->
+        <div id="home-page" class="page-content active">
+            <!-- Latest Section -->
+            <section class="latest-section">
+                <h2 class="section-title">Latest News & Updates</h2>
+                <div class="latest-grid">
+                    <article class="latest-card">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Reunion planning meeting">
+                        <div class="latest-card-content">
+                            <h3>Final Planning Meeting Scheduled</h3>
+                            <p>The reunion committee will hold its final planning meeting on October 15th. All interested classmates are welcome to join and contribute ideas.</p>
+                            <div class="date"><i class="far fa-calendar-alt"></i> October 15, 2023</div>
+                        </div>
+                    </article>
+                    
+                    <article class="latest-card">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hotel accommodation">
+                        <div class="latest-card-content">
+                            <h3>Hotel Accommodation Details</h3>
+                            <p>We've secured a group discount at the Grand Hotel. Rooms are limited, so make your reservations by November 1st to take advantage of the special rate.</p>
+                            <div class="date"><i class="far fa-calendar-alt"></i> September 28, 2023</div>
+                        </div>
+                    </article>
+                    
+                    <article class="latest-card">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Event venue">
+                        <div class="latest-card-content">
+                            <h3>Main Event Venue Confirmed</h3>
+                            <p>We're excited to announce that the main reunion event will be held at the Riverside Convention Center. The venue offers beautiful views and ample space.</p>
+                            <div class="date"><i class="far fa-calendar-alt"></i> September 15, 2023</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
-        <!-- Features Section -->
-        <section class="features" id="information">
-            <div class="feature-card">
-                <i class="fas fa-info-circle"></i>
-                <h3>Event Information</h3>
-                <p>Everything you need to know about the reunion weekend, including schedule, venues, and activities.</p>
-            </div>
-            
-            <div class="feature-card">
-                <i class="fas fa-calendar-alt"></i>
-                <h3>Important Dates</h3>
-                <p>Key dates for registration, early bird discounts, hotel booking deadlines, and event timeline.</p>
-            </div>
-            
-            <div class="feature-card">
-                <i class="fas fa-user-check"></i>
-                <h3>Registration</h3>
-                <p>Secure your spot at the reunion. Multiple ticket options available for different events.</p>
-            </div>
-            
-            <div class="feature-card">
-                <i class="fas fa-users"></i>
-                <h3>Paid Attendees</h3>
-                <p>See who's already registered and committed to attending the reunion weekend.</p>
-            </div>
-            
-            <div class="feature-card">
-                <i class="fas fa-memory"></i>
-                <h3>Memorial Page</h3>
-                <p>A dedicated space to honor and remember classmates who are no longer with us.</p>
-            </div>
-            
-            <div class="feature-card">
-                <i class="fas fa-images"></i>
-                <h3>Photo Gallery</h3>
-                <p>Browse through photos from our high school years and submit your own memories.</p>
-            </div>
-        </section>
+            <!-- Features Section -->
+            <section class="features">
+                <div class="feature-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Important Dates</h3>
+                    <p>Key dates for registration, early bird discounts, hotel booking deadlines, and event timeline.</p>
+                    <a href="#" class="nav-link cta-button" data-page="dates" style="margin-top: 10px; padding: 8px 20px; font-size: 0.9rem;">View Dates</a>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-user-check"></i>
+                    <h3>Registration</h3>
+                    <p>Secure your spot at the reunion. Multiple ticket options available for different events.</p>
+                    <a href="#" class="nav-link cta-button" data-page="registration" style="margin-top: 10px; padding: 8px 20px; font-size: 0.9rem;">Register Now</a>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Paid Attendees</h3>
+                    <p>See who's already registered and committed to attending the reunion weekend.</p>
+                    <a href="#" class="nav-link cta-button" data-page="attendees" style="margin-top: 10px; padding: 8px 20px; font-size: 0.9rem;">View Attendees</a>
+                </div>
+            </section>
 
-        <!-- Stats Section -->
-        <section class="stats">
-            <div class="stat-box">
-                <i class="fas fa-user-friends"></i>
-                <div class="stat-number">148</div>
-                <p>Registered Attendees</p>
-            </div>
+            <!-- Stats Section -->
+            <section class="stats">
+                <div class="stat-box">
+                    <i class="fas fa-user-friends"></i>
+                    <div class="stat-number">148</div>
+                    <p>Registered Attendees</p>
+                </div>
+                
+                <div class="stat-box">
+                    <i class="fas fa-calendar-day"></i>
+                    <div class="stat-number" id="days-until">45</div>
+                    <p>Days Until Event</p>
+                </div>
+                
+                <div class="stat-box">
+                    <i class="fas fa-hotel"></i>
+                    <div class="stat-number">67</div>
+                    <p>Hotel Rooms Booked</p>
+                </div>
+                
+                <div class="stat-box">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="stat-number">312</div>
+                    <p>Class of 2000 Graduates</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Dates Page -->
+        <div id="dates-page" class="page-content">
+            <h2 class="section-title">Important Dates & Timeline</h2>
             
-            <div class="stat-box">
-                <i class="fas fa-calendar-day"></i>
-                <div class="stat-number">45</div>
-                <p>Days Until Event</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">October 1, 2023</div>
+                        <h3>Early Bird Registration Opens</h3>
+                        <p>Take advantage of discounted rates by registering early. Early bird pricing saves you $25 per ticket.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">October 31, 2023</div>
+                        <h3>Early Bird Registration Closes</h3>
+                        <p>Last day to register at discounted early bird rates. Regular pricing begins November 1st.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">November 15, 2023</div>
+                        <h3>Hotel Booking Deadline</h3>
+                        <p>Last day to book hotel rooms at the group discount rate. After this date, regular rates will apply.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">December 1, 2023</div>
+                        <h3>Final Registration Deadline</h3>
+                        <p>Last day to register for the reunion. No registrations will be accepted after this date.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">December 14, 2023</div>
+                        <h3>Welcome Reception</h3>
+                        <p>7:00 PM at the Grand Hotel Lobby Bar. Casual gathering for early arrivals.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">December 15, 2023</div>
+                        <h3>Main Reunion Event</h3>
+                        <p>6:00 PM - Midnight at Riverside Convention Center. Dinner, dancing, and memories.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">December 16, 2023</div>
+                        <h3>Family Picnic & Farewell Brunch</h3>
+                        <p>11:00 AM - 2:00 PM at City Park Pavilion. Family-friendly event to close out the weekend.</p>
+                    </div>
+                </div>
             </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="registration-page" class="page-content">
+            <h2 class="section-title">Registration</h2>
             
-            <div class="stat-box">
-                <i class="fas fa-hotel"></i>
-                <div class="stat-number">67</div>
-                <p>Hotel Rooms Booked</p>
+            <div class="registration-container">
+                <div class="registration-form">
+                    <h3>Register for the Reunion</h3>
+                    <form id="registrationForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ticketType">Ticket Type</label>
+                            <select id="ticketType" name="ticketType" required>
+                                <option value="">Select a ticket</option>
+                                <option value="full-weekend">Full Weekend Pass - $150</option>
+                                <option value="main-event">Main Event Only - $100</option>
+                                <option value="family-picnic">Family Picnic Only - $40</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guestCount">Number of Guests</label>
+                            <select id="guestCount" name="guestCount">
+                                <option value="0">0 (Just me)</option>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests / Dietary Restrictions</label>
+                            <textarea id="specialRequests" name="specialRequests" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="memorial" name="memorial">
+                            <label for="memorial">I would like to contribute to the memorial fund</label>
+                        </div>
+                        
+                        <button type="submit" class="cta-button" style="width: 100%;">Complete Registration</button>
+                    </form>
+                </div>
+                
+                <div class="ticket-options">
+                    <h3>Ticket Options</h3>
+                    
+                    <div class="ticket-card selected" data-ticket="full-weekend">
+                        <div class="ticket-header">
+                            <h4>Full Weekend Pass</h4>
+                            <div class="ticket-price">$150</div>
+                        </div>
+                        <p>Includes access to all reunion events: Welcome Reception, Main Event, and Family Picnic. Early bird price: $125 (until Oct 31).</p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Welcome Reception</li>
+                            <li>Main Event with Dinner</li>
+                            <li>Family Picnic</li>
+                            <li>Commemorative Gift</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ticket-card" data-ticket="main-event">
+                        <div class="ticket-header">
+                            <h4>Main Event Only</h4>
+                            <div class="ticket-price">$100</div>
+                        </div>
+                        <p>Access to the main reunion event on December 15th only. Includes dinner, program, and entertainment.</p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Main Event with Dinner</li>
+                            <li>Program & Entertainment</li>
+                            <li>Commemorative Gift</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="ticket-card" data-ticket="family-picnic">
+                        <div class="ticket-header">
+                            <h4>Family Picnic Only</h4>
+                            <div class="ticket-price">$40</div>
+                        </div>
+                        <p>Access to the family picnic on December 16th. Perfect for those bringing family members or with limited availability.</p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Family Picnic Lunch</li>
+                            <li>Games & Activities</li>
+                            <li>Casual Farewell Gathering</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
+        </div>
+
+        <!-- Attendees Page -->
+        <div id="attendees-page" class="page-content">
+            <h2 class="section-title">Registered Attendees</h2>
             
-            <div class="stat-box">
-                <i class="fas fa-graduation-cap"></i>
-                <div class="stat-number">312</div>
-                <p>Class of 2000 Graduates</p>
+            <div class="attendees-container">
+                <div class="attendees-list">
+                    <h3>Confirmed Attendees (148)</h3>
+                    
+                    <div class="attendee-card">
+                        <div class="attendee-avatar" style="background-color: #3498db;">MJ</div>
+                        <div class="attendee-info">
+                            <h4>Michael Johnson</h4>
+                            <p>Graduation: Valedictorian, Basketball Team Captain</p>
+                            <p>Ticket: Full Weekend Pass</p>
+                        </div>
+                        <div class="payment-status paid">Paid</div>
+                    </div>
+                    
+                    <div class="attendee-card">
+                        <div class="attendee-avatar" style="background-color: #e74c3c;">SR</div>
+                        <div class="attendee-info">
+                            <h4>Sarah Roberts</h4>
+                            <p>Graduation: Choir President, Drama Club</p>
+                            <p>Ticket: Main Event Only</p>
+                        </div>
+                        <div class="payment-status paid">Paid</div>
+                    </div>
+                    
+                    <div class="attendee-card">
+                        <div class="attendee-avatar" style="background-color: #2ecc71;">DC</div>
+                        <div class="attendee-info">
+                            <h4>David Chen</h4>
+                            <p>Graduation: Science Club President, Chess Team</p>
+                            <p>Ticket: Full Weekend Pass + 1 Guest</p>
+                        </div>
+                        <div class="payment-status paid">Paid</div>
+                    </div>
+                    
+                    <div class="attendee-card">
+                        <div class="attendee-avatar" style="background-color: #9b59b6;">LT</div>
+                        <div class="attendee-info">
+                            <h4>Lisa Thompson</h4>
+                            <p>Graduation: Yearbook Editor, Volleyball Team</p>
+                            <p>Ticket: Family Picnic Only</p>
+                        </div>
+                        <div class="payment-status pending">Pending</div>
+                    </div>
+                    
+                    <div class="attendee-card">
+                        <div class="attendee-avatar" style="background-color: #f39c12;">RM</div>
+                        <div class="attendee-info">
+                            <h4>Robert Miller</h4>
+                            <p>Graduation: Football Quarterback, Student Council</p>
+                            <p>Ticket: Full Weekend Pass</p>
+                        </div>
+                        <div class="payment-status paid">Paid</div>
+                    </div>
+                    
+                    <div class="attendee-card">
+                        <div class="attendee-avatar" style="background-color: #1abc9c;">JW</div>
+                        <div class="attendee-info">
+                            <h4>Jennifer Wilson</h4>
+                            <p>Graduation: Debate Team Captain, Newspaper Editor</p>
+                            <p>Ticket: Main Event Only + 1 Guest</p>
+                        </div>
+                        <div class="payment-status paid">Paid</div>
+                    </div>
+                </div>
+                
+                <div class="attendees-stats">
+                    <div class="stats-card">
+                        <h3>Registration Statistics</h3>
+                        <p><strong>Total Registered:</strong> 148 attendees</p>
+                        <p><strong>Full Weekend Pass:</strong> 89 attendees</p>
+                        <p><strong>Main Event Only:</strong> 42 attendees</p>
+                        <p><strong>Family Picnic Only:</strong> 17 attendees</p>
+                        <p><strong>Payment Status:</strong> 132 paid, 16 pending</p>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <h3>Top Cities Represented</h3>
+                        <p>1. Local Area: 67 attendees</p>
+                        <p>2. New York, NY: 18 attendees</p>
+                        <p>3. Chicago, IL: 12 attendees</p>
+                        <p>4. Los Angeles, CA: 10 attendees</p>
+                        <p>5. Atlanta, GA: 8 attendees</p>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <h3>Guest Statistics</h3>
+                        <p><strong>Attending Solo:</strong> 94 classmates</p>
+                        <p><strong>Bringing 1 Guest:</strong> 42 classmates</p>
+                        <p><strong>Bringing 2+ Guests:</strong> 12 classmates</p>
+                        <p><strong>Total Guests:</strong> 78 people</p>
+                        <p><strong>Total Attendees:</strong> 226 people</p>
+                    </div>
+                </div>
             </div>
-        </section>
+        </div>
+
+        <!-- Memorial Page -->
+        <div id="memorial-page" class="page-content">
+            <h2 class="section-title">In Loving Memory</h2>
+            
+            <div class="memorial-container">
+                <div class="memorial-intro">
+                    <p>We remember and honor our classmates who are no longer with us. Their memory lives on in our hearts and in the stories we share.</p>
+                    <p>If you would like to contribute to the memorial fund in honor of our departed classmates, please indicate this during registration.</p>
+                </div>
+                
+                <div class="memorial-grid">
+                    <div class="memorial-card">
+                        <div class="memorial-photo">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="memorial-content">
+                            <h3>James Wilson</h3>
+                            <div class="memorial-years">1982 - 2015</div>
+                            <p>Football team captain, always the life of the party. Remembered for his infectious laugh and generous spirit.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="memorial-card">
+                        <div class="memorial-photo">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="memorial-content">
+                            <h3>Amanda Parker</h3>
+                            <div class="memorial-years">1982 - 2018</div>
+                            <p>Valedictorian, future doctor. Passionate about helping others and making the world a better place.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="memorial-card">
+                        <div class="memorial-photo">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="memorial-content">
+                            <h3>Thomas Green</h3>
+                            <div class="memorial-years">1982 - 2020</div>
+                            <p>Student council president, aspiring lawyer. Known for his sharp wit and unwavering principles.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="memorial-card">
+                        <div class="memorial-photo">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="memorial-content">
+                            <h3>Maria Rodriguez</h3>
+                            <div class="memorial-years">1982 - 2012</div>
+                            <p>Art club president, talented painter. Her creativity and kindness touched everyone she met.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="memorial-card">
+                        <div class="memorial-photo">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="memorial-content">
+                            <h3>Kevin Davis</h3>
+                            <div class="memorial-years">1982 - 2019</div>
+                            <p>Science fair winner, future engineer. Always curious and eager to solve problems.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="memorial-card">
+                        <div class="memorial-photo">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="memorial-content">
+                            <h3>Rachel Scott</h3>
+                            <div class="memorial-years">1982 - 2016</div>
+                            <p>Cheerleading captain, always smiling. Brought energy and positivity to every situation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
+
+    <!-- Registration Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2 style="color: var(--success); margin-bottom: 1rem;">Registration Successful!</h2>
+            <p>Thank you for registering for the Class of 2000 Reunion. A confirmation email has been sent to your email address.</p>
+            <p>Your registration will be marked as "Pending" until payment is received. You will receive payment instructions within 24 hours.</p>
+            <button class="cta-button" id="closeModalBtn" style="margin-top: 1.5rem; width: 100%;">Close</button>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer>
@@ -554,10 +1247,10 @@
                 <div class="footer-section">
                     <h3>Quick Links</h3>
                     <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#latest">Latest Updates</a></li>
-                        <li><a href="#information">Event Information</a></li>
-                        <li><a href="#registration">Register Now</a></li>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="dates">Important Dates</a></li>
+                        <li><a href="#" class="nav-link" data-page="registration">Registration</a></li>
+                        <li><a href="#" class="nav-link" data-page="attendees">Attendees</a></li>
                     </ul>
                 </div>
                 
@@ -579,14 +1272,22 @@
     </footer>
 
     <script>
-        // Mobile menu toggle
+        // DOM Elements
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mainNav = document.getElementById('mainNav');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageContents = document.querySelectorAll('.page-content');
+        const ticketCards = document.querySelectorAll('.ticket-card');
+        const registrationForm = document.getElementById('registrationForm');
+        const successModal = document.getElementById('successModal');
+        const modalClose = document.getElementById('modalClose');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const ticketTypeSelect = document.getElementById('ticketType');
+        const daysUntilElement = document.getElementById('days-until');
         
+        // Mobile menu toggle
         mobileMenuBtn.addEventListener('click', function() {
             mainNav.classList.toggle('active');
-            
-            // Change icon based on menu state
             const icon = mobileMenuBtn.querySelector('i');
             if (mainNav.classList.contains('active')) {
                 icon.classList.remove('fa-bars');
@@ -597,30 +1298,110 @@
             }
         });
         
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
+        // Page navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
                 e.preventDefault();
                 
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
+                // Get the page to show
+                const pageToShow = this.getAttribute('data-page');
                 
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    // Close mobile menu if open
-                    if (mainNav.classList.contains('active')) {
-                        mainNav.classList.remove('active');
-                        const icon = mobileMenuBtn.querySelector('i');
-                        icon.classList.remove('fa-times');
-                        icon.classList.add('fa-bars');
-                    }
-                    
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Hide all page contents
+                pageContents.forEach(page => page.classList.remove('active'));
+                
+                // Show the selected page
+                document.getElementById(`${pageToShow}-page`).classList.add('active');
+                
+                // Close mobile menu if open
+                if (mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
                 }
+                
+                // Scroll to top of main content
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
             });
+        });
+        
+        // Ticket selection
+        ticketCards.forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove selected class from all tickets
+                ticketCards.forEach(c => c.classList.remove('selected'));
+                
+                // Add selected class to clicked ticket
+                this.classList.add('selected');
+                
+                // Update the ticket type select dropdown
+                const ticketType = this.getAttribute('data-ticket');
+                ticketTypeSelect.value = ticketType;
+            });
+        });
+        
+        // Update ticket select when dropdown changes
+        ticketTypeSelect.addEventListener('change', function() {
+            const selectedTicket = this.value;
+            
+            // Remove selected class from all tickets
+            ticketCards.forEach(c => c.classList.remove('selected'));
+            
+            // Add selected class to corresponding ticket card
+            if (selectedTicket) {
+                document.querySelector(`.ticket-card[data-ticket="${selectedTicket}"]`).classList.add('selected');
+            }
+        });
+        
+        // Registration form submission
+        registrationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const name = formData.get('fullName');
+            const email = formData.get('email');
+            const ticket = formData.get('ticketType');
+            
+            // In a real application, you would send this data to a server
+            console.log('Registration submitted:', {
+                name,
+                email,
+                ticket
+            });
+            
+            // Show success modal
+            successModal.classList.add('active');
+            
+            // Reset form
+            this.reset();
+            
+            // Reset ticket cards
+            ticketCards.forEach(c => c.classList.remove('selected'));
+            document.querySelector('.ticket-card[data-ticket="full-weekend"]').classList.add('selected');
+        });
+        
+        // Close modal
+        modalClose.addEventListener('click', function() {
+            successModal.classList.remove('active');
+        });
+        
+        closeModalBtn.addEventListener('click', function() {
+            successModal.classList.remove('active');
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === successModal) {
+                successModal.classList.remove('active');
+            }
         });
         
         // Update days until event
@@ -630,16 +1411,29 @@
             const timeDiff = eventDate - now;
             const daysUntil = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
             
-            const daysElement = document.querySelector('.stat-number:nth-of-type(2)');
-            if (daysElement && daysUntil > 0) {
-                daysElement.textContent = daysUntil;
+            if (daysUntilElement && daysUntil > 0) {
+                daysUntilElement.textContent = daysUntil;
+            } else if (daysUntilElement) {
+                daysUntilElement.textContent = '0';
             }
         }
         
         // Initialize on page load
         document.addEventListener('DOMContentLoaded', function() {
             updateDaysUntilEvent();
+            
+            // Add sample attendee data to registration form for demo
+            const sampleNames = ['Michael Johnson', 'Sarah Roberts', 'David Chen', 'Lisa Thompson', 'Robert Miller'];
+            const sampleEmails = ['mjohnson@email.com', 'sroberts@email.com', 'dchen@email.com', 'lthompson@email.com', 'rmiller@email.com'];
+            const randomIndex = Math.floor(Math.random() * sampleNames.length);
+            
+            document.getElementById('fullName').value = sampleNames[randomIndex];
+            document.getElementById('email').value = sampleEmails[randomIndex];
+            document.getElementById('phone').value = `(555) 555-${Math.floor(1000 + Math.random() * 9000)}`;
         });
+        
+        // Auto-update days until event every day
+        setInterval(updateDaysUntilEvent, 24 * 60 * 60 * 1000);
     </script>
 </body>
 </html>
